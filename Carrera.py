@@ -1,13 +1,21 @@
 class Carrera:
-  
-    def __init__(self, id_carrera: str, nombre: str, facultad: str,
-                 duracion_semestres: int, modalidad: str = "Presencial"):
+
+    def __init__(
+        self,
+        id_carrera: str = "",
+        nombre: str = "",
+        facultad: str = "",
+        duracion_semestres: int = 0,
+        modalidad: str = "Presencial",
+    ):
+        # Compatibilidad: el main usa Carrera(nombre=..., facultad=...).
         self.__id_carrera = id_carrera
         self.__nombre = nombre
         self.__facultad = facultad
         self.__duracion_semestres = duracion_semestres
         self.__modalidad = modalidad
         self.__cursos_nivelacion: list = []
+
 
     @property
     def id_carrera(self) -> str:

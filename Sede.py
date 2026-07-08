@@ -1,12 +1,29 @@
 class Sede:
 
-    def __init__(self, id_aula: str, nombre: str, ciudad: str, direccion: str):
-        self.__id_aula = id_aula
+    def __init__(
+        self,
+        id_aula: str | None = None,
+        nombre: str = "",
+        ciudad: str = "",
+        direccion: str = "",
+        ubicacion: str | None = None,
+    ):
+        # Compatibilidad: el main usa Sede(nombre=..., ubicacion=...).
+        if ubicacion is not None and not direccion:
+            direccion = ubicacion
+
+        self.__id_aula = id_aula or ""
         self.__nombre = nombre
         self.__ciudad = ciudad
         self.__direccion = direccion
+
         self.__aulas: list = []
         self.__carreras: list = []
+
+    @classmethod
+    def desde_nombre_ubicacion(cls, nombre: str, ubicacion: str):
+        return cls(nombre=nombre, direccion=ubicacion)
+
 
     @property
     def id_aula(self) -> str:

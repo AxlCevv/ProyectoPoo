@@ -1,0 +1,12 @@
+[
+  {
+    "id_evaluacion": 1,
+    "curso": "Nivelación TI - Paralelo A",
+    "periodo": "2026-1",
+    "id_estudiante": "Farfin",
+    "evaluacion": "Parcial 1",
+    "puntaje": 90.0,
+    "nota_sobre_10": 9.0,
+    "fecha": "2026-07-07"
+  }
+]

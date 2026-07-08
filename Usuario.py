@@ -11,6 +11,11 @@ class Usuario(ABC):
         self._estado = estado
         self._contraseña = contraseña
 
+        # Compatibilidad con el sistema de autenticación (GestionUsuario2).
+        # Si el proyecto maneja activación por bandera booleana.
+        self._activo = True
+
+
     @property
     def id_usuario(self):
         return self._id_usuario
@@ -79,6 +84,22 @@ class Usuario(ABC):
     def mostrar_rol(self):
         pass
 
+    # ── Compatibilidad con autenticación (GestionUsuario2) ──
+    @property
+    def activo(self) -> bool:
+        # En este proyecto `estado` es texto ("Activo").
+        return bool(getattr(self, "_activo", True)) and str(self._estado).strip().lower() == "activo"
+
+    @activo.setter
+    def activo(self, valor: bool) -> None:
+        self._activo = bool(valor)
+
+    def verificar_contrasena(self, contrasena: str) -> bool:
+        return str(self._contraseña) == str(contrasena)
+
+    def get_rol(self) -> str:
+        return self.mostrar_rol()
+
     def iniciar_sesion(self):
         pass
 
@@ -87,4 +108,5 @@ class Usuario(ABC):
 
     def actualizar_perfil(self):
         pass
+
 

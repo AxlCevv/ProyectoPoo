@@ -11,7 +11,7 @@ class AulaVirtual:
 
     @property
     def id_aula(self) -> str:
-        return self.__codigo
+        return self.__id_aula
 
     @property
     def nombre(self) -> str:

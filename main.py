@@ -98,4 +98,6 @@ def ejecutar_prueba():
     print("\n[!] Prueba de escritorio finalizada con éxito. Todas las clases interactúan correctamente.")
 
 if __name__ == "__main__":
-    ejecutar_prueba()
+    # Arranca la interfaz Tkinter (GUI).
+    from gui_app import iniciar_gui
+    iniciar_gui()

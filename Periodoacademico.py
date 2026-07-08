@@ -1,10 +1,19 @@
 class PeriodoAcademico:
-    def __init__(self, id_periodo, nombre, fecha_inicio, fecha_fin, estado):
+    def __init__(
+        self,
+        id_periodo: str = "",
+        nombre: str = "",
+        fecha_inicio: str = "",
+        fecha_fin: str = "",
+        estado: str = "Abierto",
+    ):
+        # Compatibilidad: el main usa PeriodoAcademico(nombre=..., fecha_inicio=..., fecha_fin=...).
         self._id_periodo = id_periodo
         self._nombre = nombre
         self._fecha_inicio = fecha_inicio
         self._fecha_fin = fecha_fin
         self._estado = estado
+
 
     @property
     def id_periodo(self):

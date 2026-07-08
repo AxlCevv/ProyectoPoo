@@ -1,11 +1,35 @@
 from Usuario import Usuario
-from GestionReportes import GestionReportes
 
-class Docente(Usuario, GestionReportes):
-    def __init__(self, id_usuario, cedula, nombres, apellidos, correo, telefono, estado, contraseña, titulo, especialidad):
+
+class Docente(Usuario):
+    def __init__(
+        self,
+        id_usuario: str = "",
+        cedula: str = "",
+        nombres: str = "",
+        apellidos: str = "",
+        correo: str = "",
+        telefono: str = "",
+        estado: str = "Activo",
+        contraseña: str = "",
+        titulo: str = "",
+        especialidad: str = "",
+        # Compatibilidad con main.py
+        id: str | None = None,
+        nombre: str | None = None,
+        apellido: str | None = None,
+    ):
+        if id is not None and not id_usuario:
+            id_usuario = id
+        if nombre is not None and not nombres:
+            nombres = nombre
+        if apellido is not None and not apellidos:
+            apellidos = apellido
+
         super().__init__(id_usuario, cedula, nombres, apellidos, correo, telefono, estado, contraseña)
         self._titulo = titulo
         self._especialidad = especialidad
+
 
     @property
     def titulo(self):

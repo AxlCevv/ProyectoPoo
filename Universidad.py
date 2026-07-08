@@ -1,6 +1,7 @@
 class Universidad:
 
-    def __init__(self, nombre: str, ruc: str, ciudad: str, mision: str = ""):
+    def __init__(self, nombre: str, ruc: str, ciudad: str = "", mision: str = ""):
+        # `ciudad` es opcional porque el main actual no la provee.
         self.__nombre = nombre
         self.__ruc = ruc
         self.__ciudad = ciudad
@@ -8,9 +9,9 @@ class Universidad:
         self.__sedes: list = []
         self.__carreras: list = []
 
-
     @property
     def nombre(self) -> str:
+
         return self.__nombre
 
     @nombre.setter

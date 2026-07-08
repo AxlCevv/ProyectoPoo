@@ -3,16 +3,44 @@ from Usuario import Usuario
 
 class Decano(Usuario):
 
-    def __init__(self, id_usuario: int, username: str, contrasena: str, facultad: str, anios_cargo: int = 0):
-        super().__init__(id_usuario, username, contrasena)
+    def __init__(
+        self,
+        id_usuario: str = "",
+        cedula: str = "",
+        nombres: str = "",
+        apellidos: str = "",
+        correo: str = "",
+        telefono: str = "",
+        estado: str = "Activo",
+        contraseña: str = "",
+        facultad: str = "",
+        anios_cargo: int = 0,
+        # Compatibilidad con el main (id/nombre/apellido/titulo)
+        id: str | None = None,
+        username: str | None = None,
+        contrasena: str | None = None,
+        titulo: str | None = None,
+        **kwargs,
+    ):
+        # Este proyecto tiene inconsistencias fuertes entre versiones de `Decano`.
+        # Para que la app ejecute, usamos el constructor del `Usuario` base.
+        if id is not None and not id_usuario:
+            id_usuario = id
+        if username is not None and not nombres:
+            nombres = username
+        if contrasena is not None and not contraseña:
+            contraseña = contrasena
+
+        super().__init__(id_usuario, cedula, nombres, apellidos, correo, telefono, estado, contraseña)
         self.__facultad = facultad
         self.__anios_cargo = anios_cargo
         self.__cursos_autorizados: list = []
-
+        self.__titulo = titulo or ""
 
     @property
     def facultad(self) -> str:
         return self.__facultad
+
 
     @property
     def facultad(self) -> str:
@@ -45,6 +73,12 @@ class Decano(Usuario):
     def get_tipo(self) -> str:
         return "Decano"
 
+    def mostrar_rol(self) -> str:
+        return "Decano"
+
     def presentarse(self) -> str:
-        return (f"Soy el Decano {self.nombre_completo} de la Facultad de "
-                f"{self.__facultad}, con {self.__anios_cargo} años en el cargo.")
+        return (
+            f"Soy el Decano {self.nombre_completo} de la Facultad de "
+            f"{self.__facultad}, con {self.__anios_cargo} años en el cargo."
+        )
+
